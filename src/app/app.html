@@ -1,0 +1,638 @@
+<div class="flex flex-col min-h-screen bg-neutral-bg font-montserrat">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-white shadow-nav">
+    <div class="flex items-center justify-between px-4 md:px-8 lg:px-12 h-[72px]">
+
+      <!-- Logo -->
+      <div class="flex-shrink-0">
+        <img
+          src="https://api.builder.io/api/v1/image/assets/TEMP/44862c7799fd1a6925135960643a84f17690888d?width=390"
+          alt="Gulf News"
+          class="h-7 w-auto"
+        />
+      </div>
+
+      <!-- Nav Controls (desktop) -->
+      <div class="hidden md:flex items-center gap-1 flex-1 justify-center">
+
+        <!-- HOME -->
+        <button class="flex items-center gap-2 px-4 py-3 rounded-lg text-ink-base hover:bg-neutral-skeleton transition-colors">
+          <svg width="15" height="17" viewBox="0 0 15 17" fill="none"><path d="M1.49997 15.3942H4.84615L4.84615 9.45188L10.1538 9.45188V15.3942H13.5V6.39418L7.49997 1.87495L1.49997 6.39418L1.49997 15.3942ZM0 16.8941L0 5.6442L7.49997 0L15 5.6442L15 16.8941L8.65382 16.8941L8.65382 10.9518H6.34613L6.34613 16.8941H0Z" fill="#303D43"/></svg>
+          <span class="font-medium text-sm">HOME</span>
+        </button>
+
+        <div class="w-px h-6 bg-neutral-skeleton mx-1"></div>
+
+        <!-- Date -->
+        <button class="flex items-center gap-2 px-4 py-3 rounded-lg text-ink-base hover:bg-neutral-skeleton transition-colors">
+          <svg width="17" height="20" viewBox="0 0 17 20" fill="none"><path d="M1.8077 19.1153C1.30257 19.1153 0.875 18.9403 0.525 18.5903C0.175 18.2403 0 17.8128 0 17.3076L0 3.92308C0 3.41794 0.175 2.99037 0.525 2.64037C0.875 2.29037 1.30257 2.11537 1.8077 2.11537H3.19233L3.19233 0L4.73075 0V2.11537L12.3077 2.11537V0L13.8076 0V2.11537L15.1923 2.11537C15.6974 2.11537 16.125 2.29037 16.475 2.64037C16.825 2.99037 17 3.41794 17 3.92308L17 17.3076C17 17.8128 16.825 18.2403 16.475 18.5903C16.125 18.9403 15.6974 19.1153 15.1923 19.1153L1.8077 19.1153ZM1.8077 17.6154L15.1923 17.6154C15.2692 17.6154 15.3397 17.5833 15.4038 17.5192C15.4679 17.4551 15.5 17.3846 15.5 17.3076L15.5 7.92308L1.49997 7.92308L1.49997 17.3076C1.49997 17.3846 1.53202 17.4551 1.59612 17.5192C1.66024 17.5833 1.73077 17.6154 1.8077 17.6154ZM1.49997 6.4231L15.5 6.4231L15.5 3.92308C15.5 3.84614 15.4679 3.77562 15.4038 3.7115C15.3397 3.6474 15.2692 3.61535 15.1923 3.61535L1.8077 3.61535C1.73077 3.61535 1.66024 3.6474 1.59612 3.7115C1.53202 3.77562 1.49997 3.84614 1.49997 3.92308L1.49997 6.4231Z" fill="#303D43"/></svg>
+          <span class="font-medium text-sm">21/04/2026</span>
+        </button>
+
+        <!-- Page Selector -->
+        <div class="flex items-center gap-1 px-4">
+          <span class="font-medium text-sm text-ink-base">PAGE:</span>
+          <div class="flex items-center gap-1 border border-interactive-input rounded-lg px-2 py-1.5 cursor-pointer">
+            <span class="font-medium text-sm text-ink-base">{{ currentPage() }}</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M16.59 8.58984L12 13.1698L7.41 8.58984L6 9.99984L12 15.9998L18 9.99984L16.59 8.58984Z" fill="#303D43"/></svg>
+          </div>
+          <span class="font-medium text-sm text-ink-base">/ {{ totalPages() }}</span>
+        </div>
+
+        <div class="w-px h-6 bg-neutral-skeleton mx-1"></div>
+
+        <!-- Reset Zoom -->
+        <button (click)="resetZoom()" class="flex items-center gap-2 px-4 py-3 rounded-lg text-ink-base hover:bg-neutral-skeleton transition-colors">
+          <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M8.44024 17C6.27491 17 4.38774 16.2872 2.77874 14.8615C1.16974 13.4358 0.243489 11.6487 -1.14441e-05 9.5H1.53074C1.78324 11.227 2.56049 12.6587 3.86249 13.7952C5.16432 14.9318 6.69024 15.5 8.44024 15.5C10.3902 15.5 12.0444 14.8208 13.4027 13.4625C14.7611 12.1042 15.4402 10.45 15.4402 8.5C15.4402 6.55 14.7611 4.89583 13.4027 3.5375C12.0444 2.17917 10.3902 1.5 8.44024 1.5C7.34791 1.5 6.32424 1.74267 5.36924 2.228C4.41407 2.71317 3.59157 3.38075 2.90174 4.23075H5.51724V5.73075L0.440239 5.73075L0.440239 0.653751L1.94024 0.653751L1.94024 3.023C2.75174 2.06533 3.72357 1.32208 4.85574 0.79325C5.98774 0.264416 7.18257 0 8.44024 0C9.61974 0 10.7249 0.223084 11.7557 0.66925C12.7864 1.11542 13.6851 1.72183 14.4517 2.4885C15.2184 3.25517 15.8248 4.15392 16.271 5.18475C16.7172 6.21542 16.9402 7.3205 16.9402 8.5C16.9402 9.6795 16.7172 10.7846 16.271 11.8152C15.8248 12.8461 15.2184 13.7448 14.4517 14.5115C13.6851 15.2782 12.7864 15.8846 11.7557 16.3307C10.7249 16.7769 9.61974 17 8.44024 17Z" fill="#303D43"/></svg>
+          <span class="font-medium text-sm">Reset Zoom</span>
+        </button>
+
+        <!-- Zoom Controls -->
+        <div class="flex items-center">
+          <button (click)="zoomOut()" class="flex items-center px-3 py-3 rounded-lg text-ink-base hover:bg-neutral-skeleton transition-colors">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M16.1383 17.1923L9.8575 10.9113C9.3575 11.3241 8.7825 11.6472 8.1325 11.8805C7.4825 12.1138 6.81008 12.2305 6.11525 12.2305C4.40758 12.2305 2.96142 11.6383 1.77675 10.4538C0.59225 9.26908 0 7.82292 0 6.11525C0 4.40758 0.59225 2.96142 1.77675 1.77675C2.96142 0.59225 4.40758 0 6.11525 0C7.82292 0 9.26908 0.59225 10.4537 1.77675C11.6382 2.96142 12.2305 4.40758 12.2305 6.11525C12.2305 6.82942 12.1107 7.5115 11.871 8.1615C11.6312 8.8115 11.3112 9.37683 10.9113 9.8575L17.192 16.1383L16.1383 17.1923ZM6.11525 10.7308C7.40375 10.7308 8.49508 10.2836 9.38925 9.38925C10.2836 8.49508 10.7308 7.40375 10.7308 6.11525C10.7308 4.82675 10.2836 3.73542 9.38925 2.84125C8.49508 1.94692 7.40375 1.49975 6.11525 1.49975C4.82675 1.49975 3.73542 1.94692 2.84125 2.84125C1.94692 3.73542 1.49975 4.82675 1.49975 6.11525C1.49975 7.40375 1.94692 8.49508 2.84125 9.38925C3.73542 10.2836 4.82675 10.7308 6.11525 10.7308ZM3.73075 6.86525V5.36525L8.49975 5.36525L8.49975 6.86525L3.73075 6.86525Z" fill="#303D43"/></svg>
+          </button>
+          <span class="font-medium text-sm text-ink-base px-1">{{ zoomLevel() }}%</span>
+          <button (click)="zoomIn()" class="flex items-center px-3 py-3 rounded-lg text-ink-base hover:bg-neutral-skeleton transition-colors">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M16.1383 17.1923L9.8575 10.9113C9.3575 11.3241 8.7825 11.6472 8.1325 11.8805C7.4825 12.1138 6.81008 12.2305 6.11525 12.2305C4.40608 12.2305 2.95958 11.6388 1.77575 10.4553C0.591917 9.27175 0 7.82558 0 6.11675C0 4.40808 0.59175 2.96142 1.77525 1.77675C2.95875 0.59225 4.40492 0 6.11375 0C7.82242 0 9.26908 0.591916 10.4537 1.77575C11.6382 2.95958 12.2305 4.40608 12.2305 6.11525C12.2305 6.82942 12.1107 7.5115 11.871 8.1615C11.6312 8.8115 11.3112 9.37683 10.9113 9.8575L17.192 16.1383L16.1383 17.1923ZM6.11525 10.7308C7.40375 10.7308 8.49508 10.2836 9.38925 9.38925C10.2836 8.49508 10.7308 7.40375 10.7308 6.11525C10.7308 4.82675 10.2836 3.73542 9.38925 2.84125C8.49508 1.94692 7.40375 1.49975 6.11525 1.49975C4.82675 1.49975 3.73542 1.94692 2.84125 2.84125C1.94692 3.73542 1.49975 4.82675 1.49975 6.11525C1.49975 7.40375 1.94692 8.49508 2.84125 9.38925C3.73542 10.2836 4.82675 10.7308 6.11525 10.7308ZM5.36525 8.8075L5.36525 6.86525H3.423V5.36525H5.36525V3.423H6.86525V5.36525L8.8075 5.36525L8.8075 6.86525L6.86525 6.86525L6.86525 8.8075L5.36525 8.8075Z" fill="#303D43"/></svg>
+          </button>
+        </div>
+
+        <div class="w-px h-6 bg-neutral-skeleton mx-1"></div>
+
+        <!-- Thumbnails -->
+        <button class="flex items-center gap-2 px-4 py-3 rounded-lg text-ink-base hover:bg-neutral-skeleton transition-colors">
+          <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M0 7.5L0 0L7.5 0L7.5 7.5L0 7.5ZM0 17L0 9.5L7.5 9.5L7.5 17H0ZM9.5 7.5L9.5 0L17 0V7.5L9.5 7.5ZM9.5 17L9.5 9.5L17 9.5L17 17L9.5 17ZM1.5 6L6 6L6 1.5L1.5 1.5L1.5 6ZM11 6L15.5 6L15.5 1.5L11 1.5L11 6ZM11 15.5H15.5V11H11V15.5ZM1.5 15.5L6 15.5L6 11L1.5 11L1.5 15.5Z" fill="#303D43"/></svg>
+          <span class="font-medium text-sm">Thumbnails</span>
+        </button>
+      </div>
+
+      <!-- SIGN IN / mobile menu -->
+      <div class="flex items-center gap-2">
+        <button class="md:hidden flex items-center justify-center w-9 h-9 rounded-lg hover:bg-neutral-skeleton transition-colors">
+          <svg width="18" height="14" viewBox="0 0 18 14" fill="none"><path d="M0 14V12.5H18V14H0ZM0 7.75V6.25H18V7.75H0ZM0 1.5V0H18V1.5H0Z" fill="#303D43"/></svg>
+        </button>
+        @if (!isSubscribed()) {
+          <button (click)="onSignInFromNav()" class="px-4 py-3 rounded-lg text-interactive-link font-medium text-sm hover:bg-brand-orange-pale transition-colors">
+            SIGN IN
+          </button>
+        }
+      </div>
+    </div>
+  </header>
+
+  <!-- Subscription Active Banner -->
+  @if (showSubscriptionBanner()) {
+    <div class="bg-[#2E7D32] text-white flex items-center justify-between px-6 py-3 z-40">
+      <div class="flex items-center gap-2 font-medium text-sm">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M5.3346 11.3038L0 5.9692L1.06922 4.9L5.3346 9.16538L14.5 0L15.5692 1.0692L5.3346 11.3038Z" fill="white"/></svg>
+        Subscription active &bull; Full access unlocked
+      </div>
+      <button (click)="onDismissBanner()" class="hover:opacity-70 transition-opacity">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M1 1L17 17M17 1L1 17" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  }
+
+  <!-- Main Viewer Area -->
+  <main class="flex-1 relative flex items-start justify-center overflow-hidden"
+    [class.bg-[#ADADAD]]="!isSubscribed()"
+    [class.bg-white]="isSubscribed()"
+    style="min-height: 420px;">
+
+    <!-- Newspaper Image -->
+    <div class="relative flex items-start justify-center w-full h-full py-6 px-4">
+      <img
+        src="https://api.builder.io/api/v1/image/assets/TEMP/480a31683f050dd67da76231a88239eec8f665dc?width=2220"
+        alt="Gulf News Front Page"
+        class="shadow-newspaper object-contain transition-all duration-200"
+        [class.max-h-[420px]]="!isSubscribed()"
+        [class.md:max-h-[560px]]="!isSubscribed()"
+        [class.w-full]="isSubscribed()"
+        [class.max-w-4xl]="isSubscribed()"
+        [class.max-h-none]="isSubscribed()"
+        [style.transform]="'scale(' + zoomLevel() / 100 + ')'"
+        style="transform-origin: top center;"
+      />
+      <!-- Overlay only when not subscribed -->
+      @if (!isSubscribed()) {
+        <div class="absolute inset-0 bg-black/20 pointer-events-none"></div>
+      }
+    </div>
+
+    <!-- Previous Button -->
+    <button
+      (click)="prevPage()"
+      class="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 flex items-center gap-2 px-4 py-3 bg-ink-base text-white rounded-lg shadow-btn font-medium text-sm hover:bg-ink-contrast transition-colors z-10"
+    >
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M5.65383 11.3077L0 5.65383L5.65383 0L6.70765 1.0846L2.8884 4.90385L15.4038 4.90385L15.4038 6.4038L2.8884 6.4038L6.70765 10.2231L5.65383 11.3077Z" fill="white"/></svg>
+      <span class="hidden sm:inline">Previous</span>
+    </button>
+
+    <!-- Next Button -->
+    <button
+      (click)="nextPage()"
+      class="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 flex items-center gap-2 px-4 py-3 bg-ink-base text-white rounded-lg shadow-btn font-medium text-sm hover:bg-ink-contrast transition-colors z-10"
+    >
+      <span class="hidden sm:inline">Next</span>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M9.74998 8.5237e-07L15.4038 5.65383L9.74997 11.3077L8.69615 10.2231L12.5154 6.4038L4.28708e-07 6.4038L5.59838e-07 4.90385L12.5154 4.90385L8.69615 1.0846L9.74998 8.5237e-07Z" fill="white"/></svg>
+    </button>
+  </main>
+
+  <!-- Paywall Section (only when not subscribed) -->
+  @if (!isSubscribed()) {
+    <section class="bg-white shadow-[0_-2px_0_0_#E56400]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 lg:py-9">
+        <div class="flex flex-col lg:flex-row items-start lg:items-center gap-8 lg:gap-12">
+          <div class="flex flex-col gap-4 flex-1 min-w-0">
+            <div class="flex flex-col gap-1">
+              <h2 class="text-2xl lg:text-[28px] font-bold text-ink-contrast leading-tight">Unlock the full Gulf News ePaper</h2>
+              <p class="text-lg lg:text-xl font-bold text-brand-orange leading-tight">AED 29/ month (less than AED 1/ day)</p>
+            </div>
+            <div class="flex flex-col gap-2">
+              @for (item of ['Full Newspaper Experience — Anywhere, Anytime', 'Archived newspaper editions', 'Early Access to the Daily Edition and Supplements']; track item) {
+                <div class="flex items-center gap-3">
+                  <div class="flex-shrink-0 w-6 h-6 flex items-center justify-center">
+                    <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M5.3346 11.3038L0 5.9692L1.06922 4.9L5.3346 9.16538L14.5 0L15.5692 1.0692L5.3346 11.3038Z" fill="#B14C03"/></svg>
+                  </div>
+                  <span class="text-ink-base font-medium text-base leading-6">{{ item }}</span>
+                </div>
+              }
+            </div>
+            <div class="flex flex-col w-full lg:max-w-[600px]">
+              <button (click)="onStartReading()" class="w-full py-3 px-4 bg-brand-orange text-white font-bold text-base rounded-lg hover:bg-brand-orange-dark active:bg-ink-contrast transition-colors">START READING</button>
+              <button (click)="onAlreadySubscribed()" class="w-full py-3 px-4 text-brand-orange font-bold text-base rounded-lg hover:bg-brand-orange-light active:bg-brand-orange-pale transition-colors">Already subscribed? Sign in</button>
+            </div>
+          </div>
+          <div class="flex-shrink-0 w-full lg:w-auto flex justify-center lg:justify-end">
+            <img src="https://api.builder.io/api/v1/image/assets/TEMP/9a8d750f08749405bc2a3dbaaf064b5a8c930f8f?width=744" alt="Gulf News ePaper editions" class="w-[280px] sm:w-[340px] lg:w-[372px] object-contain" />
+          </div>
+        </div>
+      </div>
+    </section>
+  }
+
+</div>
+
+<!-- ============================================================ -->
+<!-- MODALS                                                        -->
+<!-- ============================================================ -->
+
+@if (modal() !== 'none') {
+  <div class="fixed inset-0 z-[100] flex items-center justify-center p-4" (click)="closeModal()">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm"></div>
+
+    <!-- Modal Container -->
+    <div class="relative z-10" (click)="$event.stopPropagation()">
+
+      <!-- ===== PLAN SELECTION ===== -->
+      @if (modal() === 'plan-selection') {
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-[660px] p-7 flex flex-col gap-5">
+          <!-- Header -->
+          <div class="flex items-start justify-between">
+            <div class="flex flex-col items-center flex-1 text-center">
+              <h2 class="text-[28px] font-bold text-ink-contrast leading-tight">Unlock full edition</h2>
+              <p class="text-base font-medium text-ink-subtle mt-1">Choose your plan to continue reading</p>
+            </div>
+            <button (click)="closeModal()" class="flex-shrink-0 ml-4 text-ink-base hover:opacity-60 transition-opacity">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path d="M1.4051 17.7435L0 16.3384L7.46667 8.87177L0 1.4051L1.4051 0L8.87177 7.46667L16.3384 0L17.7435 1.4051L10.2769 8.87177L17.7435 16.3384L16.3384 17.7435L8.87177 10.2769L1.4051 17.7435Z" fill="#0C1215"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Plan Cards -->
+          <div class="flex flex-col sm:flex-row gap-4">
+            <!-- Monthly Plan -->
+            <button
+              (click)="selectedPlan.set('monthly')"
+              class="flex-1 p-6 rounded-2xl border-2 text-left transition-all"
+              [class.border-brand-orange]="selectedPlan() === 'monthly'"
+              [class.bg-brand-orange-light]="selectedPlan() === 'monthly'"
+              [class.border-neutral-border]="selectedPlan() !== 'monthly'"
+              [class.bg-white]="selectedPlan() !== 'monthly'"
+            >
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-lg font-bold text-ink-contrast">Monthly</span>
+                <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-all"
+                  [class.border-brand-orange]="selectedPlan() === 'monthly'"
+                  [class.bg-brand-orange]="selectedPlan() === 'monthly'"
+                  [class.border-neutral-border]="selectedPlan() !== 'monthly'">
+                  @if (selectedPlan() === 'monthly') {
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.3334 4L6.00008 11.3333L2.66675 8" stroke="white" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  }
+                </div>
+              </div>
+              <div class="mb-2">
+                <span class="text-[32px] font-bold text-ink-contrast">AED 29</span>
+                <span class="text-base font-medium text-ink-subtle">/month</span>
+              </div>
+              <p class="text-sm font-medium text-ink-subtle mb-1">Less than AED 1/day</p>
+              <p class="text-xs font-medium text-ink-subtle">Cancel anytime</p>
+            </button>
+
+            <!-- Yearly Plan -->
+            <div class="flex-1 relative">
+              <div class="absolute -top-3 right-5 z-10">
+                <span class="bg-green-active text-white text-xs font-bold px-3 py-1 rounded-full">SAVE AED 99</span>
+              </div>
+              <button
+                (click)="selectedPlan.set('annual')"
+                class="w-full h-full p-6 rounded-2xl border-2 text-left transition-all"
+                [class.border-brand-orange]="selectedPlan() === 'annual'"
+                [class.bg-brand-orange-light]="selectedPlan() === 'annual'"
+                [class.border-neutral-border]="selectedPlan() !== 'annual'"
+                [class.bg-white]="selectedPlan() !== 'annual'"
+              >
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-lg font-bold text-ink-contrast">Yearly</span>
+                  <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-all"
+                    [class.border-brand-orange]="selectedPlan() === 'annual'"
+                    [class.bg-brand-orange]="selectedPlan() === 'annual'"
+                    [class.border-neutral-border]="selectedPlan() !== 'annual'">
+                    @if (selectedPlan() === 'annual') {
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.3334 4L6.00008 11.3333L2.66675 8" stroke="white" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    }
+                  </div>
+                </div>
+                <div class="mb-2">
+                  <span class="text-[32px] font-bold text-ink-contrast">AED 249</span>
+                  <span class="text-base font-medium text-ink-subtle">/year</span>
+                </div>
+                <p class="text-sm font-medium text-ink-subtle mb-1">Just AED 20.75 per month</p>
+                <p class="text-xs font-medium text-ink-subtle">1 year commitment</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- What's Included -->
+          <div class="flex flex-col gap-3">
+            <h3 class="text-base font-bold text-ink-contrast">What's included:</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              @for (item of ['Full Newspaper Experience — Anywhere, Anytime', 'Early Access to the Daily Edition and Supplements', 'Archived newspaper editions']; track item) {
+                <div class="flex items-start gap-2">
+                  <svg class="flex-shrink-0 mt-0.5" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M9.3346 17.3038L4 11.9692L5.06922 10.9L9.3346 15.1654L18.5 5.99984L19.5692 7.0692L9.3346 17.3038Z" fill="#B14C03"/>
+                  </svg>
+                  <span class="text-sm font-medium text-ink-base leading-relaxed">{{ item }}</span>
+                </div>
+              }
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex flex-col gap-2">
+            <button (click)="onPlanContinueToPayment()" class="w-full py-3 bg-brand-orange text-white font-bold text-sm rounded-lg hover:bg-brand-orange-dark active:bg-ink-contrast transition-colors tracking-wider">
+              CONTINUE TO PAYMENT
+            </button>
+            <button (click)="onAlreadySubscribed()" class="w-full py-3 text-brand-orange font-bold text-sm rounded-lg hover:bg-brand-orange-light transition-colors">
+              Already subscribed? Sign in
+            </button>
+          </div>
+
+          <!-- Footer -->
+          <p class="text-center text-xs font-medium text-ink-subtle uppercase tracking-wide">
+            No hidden fees &bull; Secure payment
+          </p>
+        </div>
+      }
+
+      <!-- ===== CREATE ACCOUNT ===== -->
+      @if (modal() === 'create-account') {
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-[520px] p-8 flex flex-col gap-5">
+          <div class="text-center flex flex-col gap-1">
+            <span class="text-brand-orange font-semibold text-sm">1 more step to unlock today's edition</span>
+            <h2 class="text-2xl font-bold text-ink-contrast">Create your account</h2>
+            <p class="text-ink-base text-sm">Continue reading the full epaper</p>
+          </div>
+          <div class="flex flex-col gap-1">
+            <input
+              type="email"
+              placeholder="Enter your email"
+              [(ngModel)]="email"
+              class="w-full border border-neutral-border rounded-lg px-3 py-2.5 text-sm text-ink-base placeholder-interactive-input focus:outline-none focus:border-interactive-input transition-colors"
+            />
+            <p class="text-xs text-interactive-input">We'll send a verification link here</p>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="relative">
+              <input
+                [type]="showPassword() ? 'text' : 'password'"
+                placeholder="Create a password"
+                [(ngModel)]="password"
+                (input)="onPasswordInput()"
+                class="w-full border rounded-lg px-3 py-2.5 pr-16 text-sm text-ink-base placeholder-interactive-input focus:outline-none transition-colors"
+                [class.border-neutral-border]="passwordState === 'default'"
+                [class.border-interactive-input]="passwordState === 'active'"
+                [class.border-[#2E7D32]]="passwordState === 'success'"
+                [class.border-[#D32F2F]]="passwordState === 'invalid'"
+              />
+              <div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
+                @if (passwordState === 'success') {
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8.5" stroke="#2E7D32"/><path d="M5 9L7.5 11.5L13 6" stroke="#2E7D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                }
+                @if (passwordState === 'invalid') {
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8.5" stroke="#D32F2F"/><path d="M9 5V10" stroke="#D32F2F" stroke-width="1.5" stroke-linecap="round"/><circle cx="9" cy="12.5" r="0.75" fill="#D32F2F"/></svg>
+                }
+                <button (click)="togglePassword()" class="text-interactive-input hover:text-ink-base transition-colors">
+                  @if (!showPassword()) {
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" fill="#81949E"/></svg>
+                  } @else {
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z" fill="#81949E"/></svg>
+                  }
+                </button>
+              </div>
+            </div>
+            @if (passwordState === 'success') {
+              <p class="text-xs text-[#2E7D32]">Password meets requirements</p>
+            } @else if (passwordState === 'invalid') {
+              <p class="text-xs text-[#D32F2F]">Password must be at least 8 characters</p>
+            } @else {
+              <p class="text-xs text-interactive-input">Minimum 8 characters</p>
+            }
+          </div>
+          <button
+            (click)="onCreateAccountContinue()"
+            [disabled]="password().length === 0"
+            class="w-full py-3 text-white font-bold text-sm rounded-lg transition-colors tracking-wider"
+            [class.bg-brand-orange]="password().length > 0"
+            [class.hover:bg-brand-orange-dark]="password().length > 0"
+            [class.active:bg-ink-contrast]="password().length > 0"
+            [class.bg-[#F0A87A]]="password().length === 0"
+            [class.cursor-not-allowed]="password().length === 0"
+          >CONTINUE</button>
+          <button (click)="modal.set('plan-selection')" class="text-center text-sm font-bold text-ink-contrast hover:text-ink-base transition-colors">Back to subscription</button>
+          <p class="text-center text-xs text-interactive-input leading-relaxed">
+            By continuing, you agree to our <a href="#" class="text-interactive-link hover:underline">Terms of Service</a> and <a href="#" class="text-interactive-link hover:underline">Privacy Policy</a>
+          </p>
+        </div>
+      }
+
+      <!-- ===== SIGN IN ===== -->
+      @if (modal() === 'sign-in') {
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-[520px] p-8 flex flex-col gap-5">
+          <div class="text-center flex flex-col gap-1">
+            <h2 class="text-2xl font-bold text-ink-contrast">Sign in to access your ePaper</h2>
+            <p class="text-ink-base text-sm">Enter your account details to continue reading</p>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="text-sm font-medium text-ink-base">Email</label>
+            <input
+              type="email"
+              placeholder="your&#64;email.com"
+              [(ngModel)]="email"
+              class="w-full border border-neutral-border rounded-lg px-3 py-2.5 text-sm text-ink-base placeholder-interactive-input focus:outline-none focus:border-interactive-input"
+            />
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="text-sm font-medium text-ink-base">Password</label>
+            <div class="relative">
+              <input
+                [type]="showPassword() ? 'text' : 'password'"
+                placeholder="your&#64;email.com"
+                [(ngModel)]="password"
+                class="w-full border border-neutral-border rounded-lg px-3 py-2.5 pr-10 text-sm text-ink-base placeholder-interactive-input focus:outline-none focus:border-interactive-input"
+              />
+              <button (click)="togglePassword()" class="absolute right-3 top-1/2 -translate-y-1/2 text-interactive-input hover:text-ink-base transition-colors">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" fill="#81949E"/>
+                </svg>
+              </button>
+            </div>
+            <button (click)="onForgotPassword()" class="text-left text-sm font-medium text-brand-orange hover:text-brand-orange-dark transition-colors">Forgot password?</button>
+          </div>
+          <button (click)="onSignInContinue()" class="w-full py-3 bg-brand-orange text-white font-bold text-sm rounded-lg hover:bg-brand-orange-dark active:bg-ink-contrast transition-colors tracking-wider">CONTINUE</button>
+          <button (click)="closeModal()" class="text-center text-sm font-bold text-ink-contrast hover:text-ink-base transition-colors">Back to ePaper</button>
+        </div>
+      }
+
+      <!-- ===== RESET PASSWORD ===== -->
+      @if (modal() === 'reset-password') {
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-[520px] p-8 flex flex-col gap-5">
+          <div class="text-center flex flex-col gap-1">
+            <h2 class="text-2xl font-bold text-ink-contrast">Reset your password</h2>
+            <p class="text-ink-base text-sm">Enter your email to receive a password reset link</p>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="text-sm font-medium text-ink-base">Email</label>
+            <input
+              type="email"
+              placeholder="your&#64;email.com"
+              [(ngModel)]="resetEmail"
+              class="w-full border border-neutral-border rounded-lg px-3 py-2.5 text-sm text-ink-base placeholder-interactive-input focus:outline-none focus:border-interactive-input"
+            />
+          </div>
+          <button
+            (click)="resetEmail().length > 0 && onSendResetLink()"
+            class="w-full py-3 text-white font-bold text-sm rounded-lg tracking-wider transition-colors"
+            [class.bg-brand-orange]="resetEmail().length > 0"
+            [class.hover:bg-brand-orange-dark]="resetEmail().length > 0"
+            [class.active:bg-ink-contrast]="resetEmail().length > 0"
+            [class.bg-[#F0A87A]]="resetEmail().length === 0"
+            [class.cursor-not-allowed]="resetEmail().length === 0"
+          >SEND RESET LINK</button>
+          <button (click)="onBackToSignIn()" class="text-center text-sm font-bold text-ink-contrast hover:text-ink-base transition-colors">Back to sign in</button>
+        </div>
+      }
+
+      <!-- ===== CHECK EMAIL (PASSWORD RESET) ===== -->
+      @if (modal() === 'check-email-reset') {
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-[520px] p-8 flex flex-col gap-5 text-center">
+          <div class="flex flex-col gap-1">
+            <h2 class="text-2xl font-bold text-ink-contrast">Check your email</h2>
+            <p class="text-ink-base text-sm">We've sent a password reset link to</p>
+            <p class="font-bold text-ink-contrast text-sm">pallavi&#64;gmail.com</p>
+          </div>
+          <button (click)="onBackToSignIn()" class="w-full py-3 bg-brand-orange text-white font-bold text-sm rounded-lg hover:bg-brand-orange-dark active:bg-ink-contrast transition-colors tracking-wider">BACK TO SIGN IN</button>
+          <button class="text-sm font-bold text-ink-contrast hover:text-interactive-input transition-colors">Resend link</button>
+          <p class="text-xs text-interactive-input leading-relaxed">Didn't receive the email? Check your spam folder or try resending</p>
+        </div>
+      }
+
+      <!-- ===== CHECK EMAIL TO VERIFY ===== -->
+      @if (modal() === 'check-email-verify') {
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-[520px] p-8 flex flex-col gap-5">
+          <div class="flex flex-col items-center gap-3 text-center">
+            <div class="w-12 h-12 flex items-center justify-center">
+              <svg width="40" height="32" viewBox="0 0 40 32" fill="none">
+                <rect x="1" y="1" width="38" height="30" rx="3" stroke="#E56400" stroke-width="2"/>
+                <path d="M1 6L20 18L39 6" stroke="#E56400" stroke-width="2"/>
+              </svg>
+            </div>
+            <h2 class="text-2xl font-bold text-ink-contrast">Check your email to verify</h2>
+            <div>
+              <p class="text-ink-base text-sm">We've sent a verification link to</p>
+              <p class="font-bold text-ink-contrast text-sm">pallavi&#64;gmail.com</p>
+            </div>
+          </div>
+          <div class="bg-brand-orange-light rounded-lg p-4 flex flex-col gap-1">
+            <p class="font-semibold text-sm text-ink-base">Didn't get it?</p>
+            <p class="text-sm text-interactive-input">Check your spam or promotions folder</p>
+          </div>
+          <button (click)="onContinueToPayment()" class="w-full py-3 bg-brand-orange text-white font-bold text-sm rounded-lg hover:bg-brand-orange-dark active:bg-ink-contrast transition-colors tracking-wider">CONTINUE TO PAYMENT</button>
+          <button class="w-full py-3 border border-neutral-border rounded-lg flex items-center justify-center gap-2 text-sm font-medium text-ink-base hover:bg-neutral-skeleton transition-colors">
+            <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M5.3346 11.3038L0 5.9692L1.06922 4.9L5.3346 9.16538L14.5 0L15.5692 1.0692L5.3346 11.3038Z" fill="#303D43"/></svg>
+            Email sent
+          </button>
+          <button class="text-center text-sm font-medium text-ink-base hover:underline transition-colors">Change email</button>
+        </div>
+      }
+
+      <!-- ===== PAYMENT ===== -->
+      @if (modal() === 'payment') {
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-[520px] flex flex-col overflow-hidden max-h-[90vh] overflow-y-auto">
+          <!-- Top Bar -->
+          <div class="flex items-center gap-3 px-6 py-4 border-b border-neutral-border">
+            <img src="https://api.builder.io/api/v1/image/assets/TEMP/480a31683f050dd67da76231a88239eec8f665dc?width=200" alt="Edition" class="w-10 h-12 object-cover rounded" />
+            <div class="flex-1 min-w-0">
+              <p class="font-bold text-sm text-ink-contrast">April 7 Edition - Full Access</p>
+              <p class="text-xs text-interactive-input">Unlocking full ePaper</p>
+            </div>
+            <button (click)="closeModal()" class="text-ink-base hover:opacity-60 transition-opacity flex-shrink-0">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M1 1L17 17M17 1L1 17" stroke="#303D43" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+
+          <div class="p-6 flex flex-col gap-6">
+            <!-- Plan Selection -->
+            <div class="flex flex-col gap-3">
+              <h3 class="font-bold text-base text-ink-contrast">Choose your plan</h3>
+              <!-- Monthly -->
+              <button
+                (click)="selectedPlan.set('monthly')"
+                class="w-full border-2 rounded-xl p-4 text-left transition-all"
+                [class.border-brand-orange]="selectedPlan() === 'monthly'"
+                [class.bg-brand-orange-light]="selectedPlan() === 'monthly'"
+                [class.border-neutral-border]="selectedPlan() !== 'monthly'"
+                [class.hover:border-interactive-input]="selectedPlan() !== 'monthly'"
+              >
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-semibold text-sm text-ink-base">Monthly</span>
+                  <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0"
+                    [class.border-brand-orange]="selectedPlan() === 'monthly'"
+                    [class.bg-brand-orange]="selectedPlan() === 'monthly'"
+                    [class.border-neutral-border]="selectedPlan() !== 'monthly'">
+                    @if (selectedPlan() === 'monthly') {
+                      <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    }
+                  </div>
+                </div>
+                <p class="font-bold text-xl text-ink-contrast">AED 29<span class="text-sm font-medium">/month</span></p>
+                <p class="text-xs text-interactive-input mt-1">Just AED 0.97 per day</p>
+                <p class="text-xs text-interactive-input">Cancel anytime</p>
+              </button>
+              <!-- Annual -->
+              <button
+                (click)="selectedPlan.set('annual')"
+                class="w-full border-2 rounded-xl p-4 text-left transition-all"
+                [class.border-brand-orange]="selectedPlan() === 'annual'"
+                [class.bg-brand-orange-light]="selectedPlan() === 'annual'"
+                [class.border-neutral-border]="selectedPlan() !== 'annual'"
+                [class.hover:border-interactive-input]="selectedPlan() !== 'annual'"
+              >
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-2">
+                    <span class="font-semibold text-sm text-ink-base">Yearly</span>
+                    <span class="bg-[#E8F5E9] text-[#2E7D32] text-[10px] font-bold px-2 py-0.5 rounded">SAVE AED 99</span>
+                  </div>
+                  <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0"
+                    [class.border-brand-orange]="selectedPlan() === 'annual'"
+                    [class.bg-brand-orange]="selectedPlan() === 'annual'"
+                    [class.border-neutral-border]="selectedPlan() !== 'annual'">
+                    @if (selectedPlan() === 'annual') {
+                      <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    }
+                  </div>
+                </div>
+                <p class="font-bold text-xl text-ink-contrast">AED 249<span class="text-sm font-medium">/year</span></p>
+                <p class="text-xs text-interactive-input mt-1">Just AED 20.75 per month</p>
+                <p class="text-xs text-interactive-input">1 year commitment</p>
+              </button>
+            </div>
+
+            <!-- Payment Details -->
+            <div class="flex flex-col gap-3">
+              <h3 class="font-bold text-base text-ink-contrast">Payment details</h3>
+              <div class="flex flex-col gap-1.5">
+                <label class="text-sm font-medium text-ink-base">Card Number</label>
+                <input type="text" placeholder="1234 5678 9012 3456" [(ngModel)]="cardNumber"
+                  class="w-full border border-neutral-border rounded-lg px-3 py-2.5 text-sm placeholder-interactive-input focus:outline-none focus:border-interactive-input" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="flex flex-col gap-1.5">
+                  <label class="text-sm font-medium text-ink-base">Expiry</label>
+                  <input type="text" placeholder="MM/YY" [(ngModel)]="expiry"
+                    class="w-full border border-neutral-border rounded-lg px-3 py-2.5 text-sm placeholder-interactive-input focus:outline-none focus:border-interactive-input" />
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label class="text-sm font-medium text-ink-base">CVV</label>
+                  <input type="text" placeholder="123" [(ngModel)]="cvv"
+                    class="w-full border border-neutral-border rounded-lg px-3 py-2.5 text-sm placeholder-interactive-input focus:outline-none focus:border-interactive-input" />
+                </div>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label class="text-sm font-medium text-ink-base">Name on card</label>
+                <input type="text" placeholder="John Smith" [(ngModel)]="nameOnCard"
+                  class="w-full border border-neutral-border rounded-lg px-3 py-2.5 text-sm placeholder-interactive-input focus:outline-none focus:border-interactive-input" />
+              </div>
+            </div>
+
+            <button (click)="onPay()" class="w-full py-3 bg-brand-orange text-white font-bold text-sm rounded-lg hover:bg-brand-orange-dark active:bg-ink-contrast transition-colors tracking-wider">
+              PAY AED {{ selectedPlan() === 'monthly' ? '29' : '249' }}
+            </button>
+            <p class="text-center text-xs text-interactive-input">
+              By completing this purchase, you agree to our <a href="#" class="text-interactive-link hover:underline">Terms of Service</a>
+            </p>
+          </div>
+        </div>
+      }
+
+      <!-- ===== SUBSCRIPTION SUCCESSFUL ===== -->
+      @if (modal() === 'subscription-success') {
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-[520px] p-8 flex flex-col gap-5">
+          <div class="flex flex-col items-center gap-2 text-center">
+            <div class="w-14 h-14 rounded-full border-2 border-[#2E7D32] flex items-center justify-center">
+              <svg width="24" height="18" viewBox="0 0 24 18" fill="none"><path d="M8 14.4L2 8.4L0.6 9.8L8 17.2L24 1.2L22.6 -0.2L8 14.4Z" fill="#2E7D32"/></svg>
+            </div>
+            <h2 class="text-2xl font-bold text-ink-contrast">Subscription successful</h2>
+            <p class="text-ink-base text-sm">You now have full access to ePapers</p>
+          </div>
+
+          <!-- Details Table -->
+          <div class="flex flex-col divide-y divide-neutral-border">
+            <div class="flex justify-between py-3">
+              <span class="text-sm text-interactive-input">Plan selected</span>
+              <span class="text-sm font-bold text-ink-contrast">Monthly - AED 29</span>
+            </div>
+            <div class="flex justify-between py-3">
+              <span class="text-sm text-interactive-input">Next billing</span>
+              <span class="text-sm font-bold text-ink-contrast">Renews monthly</span>
+            </div>
+            <div class="flex justify-between py-3">
+              <span class="text-sm text-interactive-input">Confirmation</span>
+              <span class="text-sm font-bold text-ink-contrast">#NEIR83N</span>
+            </div>
+          </div>
+
+          <!-- Unlocked features -->
+          <div class="flex flex-col gap-2">
+            <p class="font-bold text-sm text-ink-contrast">What you have unlocked:</p>
+            @for (item of ['Full Newspaper Experience — Anywhere, Anytime', 'Early Access to the Daily Edition and Supplements', 'Archived newspaper editions']; track item) {
+              <div class="flex items-start gap-3">
+                <svg class="flex-shrink-0 mt-0.5" width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M5.3346 11.3038L0 5.9692L1.06922 4.9L5.3346 9.16538L14.5 0L15.5692 1.0692L5.3346 11.3038Z" fill="#B14C03"/></svg>
+                <span class="text-sm text-ink-base">{{ item }}</span>
+              </div>
+            }
+          </div>
+
+          <button (click)="onReadToday()" class="w-full py-3 bg-brand-orange text-white font-bold text-sm rounded-lg hover:bg-brand-orange-dark active:bg-ink-contrast transition-colors tracking-wider">READ TODAY'S EDITION</button>
+          <button (click)="closeModal()" class="text-center text-sm font-bold text-ink-contrast hover:text-ink-base transition-colors">Go to homepage</button>
+          <p class="text-center text-xs text-interactive-input">A confirmation email has been sent to your inbox</p>
+        </div>
+      }
+
+    </div>
+  </div>
+}
